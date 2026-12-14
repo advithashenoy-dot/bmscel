@@ -1,0 +1,6 @@
+{
+  "name": "Meridian University Portal",
+  "description": "Multi-role college management portal featuring role-separated dashboards, grading and compensatory attendance tracking, smart campus events with activity points, four-stage document approvals, a campus library, and a course-wise senior notes hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

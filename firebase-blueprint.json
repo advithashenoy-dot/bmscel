@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "AuthorizedAccount": {
+      "title": "AuthorizedAccount",
+      "description": "Allowlist entry provisioned exclusively by the Website Manager (advithashenoy@gmail.com) granting portal access, role, and official designation.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "rollOrStaffId": { "type": "string" },
+        "role": { "type": "string" },
+        "designation": { "type": "string" },
+        "department": { "type": "string" },
+        "majorGroup": { "type": "string" },
+        "semester": { "type": "number" },
+        "adminUnit": { "type": "string" },
+        "assignedProctorId": { "type": "string" },
+        "enrolledCourseIds": { "type": "array" },
+        "activityPointsTarget": { "type": "number" },
+        "status": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "linkedUid": { "type": "string" },
+        "lastLoginAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["email", "name", "rollOrStaffId", "role", "designation", "department", "majorGroup", "activityPointsTarget", "status", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private PII-isolated BMSCE member account record synced from authorizedAccounts.",
+      "type": "object",
+      "required": ["ownerId", "email", "name", "rollOrStaffId", "role", "designation", "department", "majorGroup", "skills", "interests", "activityPointsTarget", "createdAt", "updatedAt"]
+    },
+    "DirectoryMember": {
+      "title": "DirectoryMember",
+      "description": "Public-safe institutional BMSCE directory profile (no email or private contact PII).",
+      "type": "object",
+      "required": ["ownerId", "visibility", "name", "rollOrStaffId", "role", "designation", "department", "majorGroup", "skills", "interests", "activityPointsTarget", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "BMSCE department course with weekly timetable slots and assigned teaching faculty.",
+      "type": "object",
+      "required": ["visibility", "code", "title", "department", "majorGroup", "semester", "credits", "facultyId", "facultyName", "schedule", "createdAt", "updatedAt"]
+    },
+    "ExtraClassSession": {
+      "title": "ExtraClassSession",
+      "description": "Additional lecture/tutorial scheduled by faculty in a verified empty section timetable slot.",
+      "type": "object",
+      "required": ["visibility", "courseId", "courseCode", "courseTitle", "department", "semester", "section", "facultyId", "facultyName", "date", "day", "startHour", "endHour", "room", "topic", "status", "createdAt", "updatedAt"]
+    },
+    "TestLog": {
+      "title": "TestLog",
+      "description": "Faculty-created test/CIE/quiz log for a specific course and section.",
+      "type": "object",
+      "required": ["visibility", "courseId", "courseCode", "department", "semester", "section", "title", "testType", "date", "maxMarks", "syllabusUnits", "createdById", "createdByName", "createdAt", "updatedAt"]
+    },
+    "TestScore": {
+      "title": "TestScore",
+      "description": "Student marks and faculty remarks recorded against a faculty TestLog.",
+      "type": "object",
+      "required": ["testLogId", "courseId", "studentId", "studentName", "studentUsn", "department", "marksObtained", "maxMarks", "gradedBy", "createdAt", "updatedAt"]
+    },
+    "AdminOfficeRecord": {
+      "title": "AdminOfficeRecord",
+      "description": "Operational task, clearance ledger, or audit log managed by a BMSCE Administrative Office.",
+      "type": "object",
+      "required": ["adminUnit", "recordType", "title", "referenceCode", "status", "details", "assignedToName", "createdById", "createdByName", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Student VTU CIE/AAT/SEE marks record.",
+      "type": "object",
+      "required": ["studentId", "studentName", "studentUsn", "courseId", "department", "internalMarks", "assignmentMarks", "examMarks", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Class and compensatory event-duty attendance entry.",
+      "type": "object",
+      "required": ["studentId", "courseId", "date", "day", "slotLabel", "status", "markedBy", "createdAt", "updatedAt"]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "BMSCE upcoming event or fest (Phase Shift, Utsav, workshops, symposiums).",
+      "type": "object",
+      "required": ["visibility", "title", "category", "department", "date", "day", "startHour", "endHour", "venue", "organizerId", "organizerName", "activityPoints", "capacity", "registeredCount", "skillTags", "interestTags", "description", "createdAt", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Student event registration and organizer confirmation state.",
+      "type": "object",
+      "required": ["eventId", "studentId", "studentName", "studentUsn", "studentDepartment", "registeredAt", "status", "awardedPoints", "compensatoryCourseIds", "createdAt", "updatedAt"]
+    },
+    "ActivityLedgerEntry": {
+      "title": "ActivityLedgerEntry",
+      "description": "Verified AICTE/VTU activity point award ledger item.",
+      "type": "object",
+      "required": ["studentId", "eventId", "eventTitle", "category", "points", "awardedAt", "confirmedBy", "createdAt", "updatedAt"]
+    },
+    "DocumentRequest": {
+      "title": "DocumentRequest",
+      "description": "4-stage Proctor -> HOD -> Principal -> Concerned Admin academic document workflow.",
+      "type": "object",
+      "required": ["referenceNo", "studentId", "studentName", "studentRollId", "department", "majorGroup", "documentType", "targetAdminUnit", "purpose", "urgency", "assignedProctorId", "currentStage", "history", "createdAt", "updatedAt"]
+    },
+    "LibraryBook": {
+      "title": "LibraryBook",
+      "description": "BMSCE Central Library catalog title with shelf rack, call number, copy counts, and optional e-resource link.",
+      "type": "object",
+      "required": ["visibility", "isbn", "title", "author", "department", "subject", "shelfLocation", "format", "totalCopies", "availableCopies", "publicationYear", "createdAt", "updatedAt"]
+    },
+    "LibraryLoan": {
+      "title": "LibraryLoan",
+      "description": "Student book loan record from Central Library.",
+      "type": "object",
+      "required": ["bookId", "bookTitle", "isbn", "studentId", "studentName", "borrowedAt", "dueDate", "status", "renewalCount", "createdAt", "updatedAt"]
+    },
+    "ReferenceNote": {
+      "title": "ReferenceNote",
+      "description": "Course-wise senior handwritten notes and faculty reference materials scoped by subject and optional section.",
+      "type": "object",
+      "required": ["visibility", "title", "department", "courseCode", "courseTitle", "semester", "resourceType", "contributorId", "contributorName", "contributorRole", "contributorBatch", "verifiedByFaculty", "upvotes", "upvotedBy", "bookmarkedBy", "pageCount", "summary", "contentNotes", "keyTopics", "uploadedAt", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official BMSCE campus notice or circular.",
+      "type": "object",
+      "required": ["visibility", "title", "body", "category", "scopeDepartment", "priority", "pinned", "authorId", "authorName", "authorRole", "createdAt", "updatedAt"]
+    },
+    "PlacementDrive": {
+      "title": "PlacementDrive",
+      "description": "BMSCE Placement Cell recruitment drive.",
+      "type": "object",
+      "required": ["visibility", "company", "roleTitle", "packageLabel", "driveDate", "location", "eligibleDepartments", "minCgpa", "minActivityPoints", "skillsPreferred", "applicants", "shortlisted", "status", "createdAt", "updatedAt"]
+    },
+    "CampusDepartment": {
+      "title": "CampusDepartment",
+      "description": "Custom academic branch or administrative office added by the Website Manager.",
+      "type": "object",
+      "required": ["visibility", "kind", "code", "name", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CampusIssue": {
+      "title": "CampusIssue",
+      "description": "Student-raised campus support ticket resolved by staff.",
+      "type": "object",
+      "required": ["ticketNo", "studentId", "studentName", "studentUsn", "department", "category", "priority", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "AnonymousSuggestion": {
+      "title": "AnonymousSuggestion",
+      "description": "Strictly anonymous campus suggestion (forbids identity fields).",
+      "type": "object",
+      "required": ["visibility", "category", "departmentScope", "title", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/departments/{deptId}": { "schema": "CampusDepartment", "description": "Custom academic branches and administrative units." },
+    "/authorizedAccounts/{accountKey}": { "schema": "AuthorizedAccount", "description": "Website Manager access allowlist keyed by normalized email." },
+    "/admins/{adminId}": { "schema": "Admin", "description": "Institution admin registry." },
+    "/users/{userId}": { "schema": "UserPrivateProfile", "description": "Private PII user account profile." },
+    "/directory/{userId}": { "schema": "DirectoryMember", "description": "Public-safe institutional roster." },
+    "/courses/{courseId}": { "schema": "Course", "description": "Department courses and timetables." },
+    "/extraClasses/{sessionId}": { "schema": "ExtraClassSession", "description": "Extra classes scheduled in empty section slots." },
+    "/testLogs/{testId}": { "schema": "TestLog", "description": "Faculty test/CIE assessment logs per course and section." },
+    "/testScores/{scoreId}": { "schema": "TestScore", "description": "Student marks and remarks per TestLog." },
+    "/adminRecords/{recordId}": { "schema": "AdminOfficeRecord", "description": "Department-scoped administrative office tasks & clearance logs." },
+    "/grades/{gradeId}": { "schema": "GradeRecord", "description": "VTU CIE/AAT/SEE student grades." },
+    "/attendance/{attendanceId}": { "schema": "AttendanceRecord", "description": "Regular and compensatory attendance records." },
+    "/events/{eventId}": { "schema": "CampusEvent", "description": "Publicly visible BMSCE events and fests." },
+    "/eventRegistrations/{registrationId}": { "schema": "EventRegistration", "description": "Student event registrations and confirmations." },
+    "/activityLedger/{entryId}": { "schema": "ActivityLedgerEntry", "description": "Confirmed student activity point awards." },
+    "/documentRequests/{requestId}": { "schema": "DocumentRequest", "description": "4-stage academic document approval workflow." },
+    "/libraryBooks/{bookId}": { "schema": "LibraryBook", "description": "BMSCE Central Library catalog." },
+    "/libraryLoans/{loanId}": { "schema": "LibraryLoan", "description": "Active and returned book loans." },
+    "/referenceNotes/{noteId}": { "schema": "ReferenceNote", "description": "Course-wise senior notes and reference guides." },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Publicly visible BMSCE notices and circulars." },
+    "/placementDrives/{driveId}": { "schema": "PlacementDrive", "description": "Campus placement drives and shortlists." },
+    "/issues/{issueId}": { "schema": "CampusIssue", "description": "Student support tickets." },
+    "/suggestions/{suggestionId}": { "schema": "AnonymousSuggestion", "description": "Anonymous student suggestion box." }
+  }
+}
